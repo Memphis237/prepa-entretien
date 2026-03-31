@@ -1,73 +1,49 @@
-# React + TypeScript + Vite
+# Prepa Entretien
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site web de preparation aux entretiens, avec des sections de conseils (non verbal, para-verbal, attitudes, emotions, phrases a utiliser/eviter, tips) et des pages d apprentissage (cours, examens, dashboard, etc.).
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 + Vite 8 + TypeScript
+- Tailwind CSS v4
+- Motion (motion/react)
+- Radix UI + composants UI (shadcn)
+- Recharts (graphiques)
 
-## React Compiler
+## Demarrage rapide
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```powershell
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Ouvre ensuite l URL affichee dans le terminal (souvent http://localhost:5173).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Scripts utiles
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```powershell
+npm run dev     # demarrage en mode developpement
+npm run build   # build de production
+npm run preview # previsualisation du build
+npm run lint    # lint
 ```
+
+## Structure du projet
+
+- src/App.tsx : point d entree de l application
+- src/components/ : composants principaux
+- src/components/ui/ : composants UI reutilisables
+- src/styles/globals.css : styles globaux + configuration Tailwind
+
+## Notes
+
+- Les classes CSS proviennent de Tailwind. Le fichier `src/styles/globals.css` est importe dans `src/main.tsx`.
+- Si un build echoue a cause de Tailwind sur Windows, essaie :
+
+```powershell
+npm rebuild @tailwindcss/oxide-win32-x64-msvc
+```
+
+## Licence
+
+Non specifiee pour le moment.
